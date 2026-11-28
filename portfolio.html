@@ -1271,6 +1271,45 @@ footer::before{
 .footer-services nav{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:10px; max-width:560px; }
 .footer-services a{ font-size:.82rem; color:rgba(255,255,255,.65); }
 .footer-services a:hover{ color:#fff; }
+
+/* ===== WEBSITES SHOWCASE v2 ===== */
+.web-showcase{ position:relative; overflow:hidden; background:linear-gradient(180deg,var(--surface-2),#fff 70%); }
+.mq{ background:var(--primary); color:#fff; padding:16px 0; overflow:hidden; transform:rotate(-1.4deg); margin:34px -2% 0; border-block:3px solid var(--ink); position:relative; z-index:2; }
+.mt{ display:flex; width:max-content; animation:mqmove 30s linear infinite; font:800 clamp(1.2rem,2.6vw,1.8rem) 'Poppins',sans-serif; }
+.mt span{ padding:0 22px; white-space:nowrap; } .mt span:nth-child(even){ color:transparent; -webkit-text-stroke:1.5px #fff; }
+@keyframes mqmove{ to{ transform:translateX(-50%); } }
+.web-trust{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:-6px 0 34px; }
+.web-trust span{ display:inline-flex; align-items:center; gap:9px; padding:9px 18px; border-radius:999px; background:var(--surface); border:1.5px solid var(--border); font-size:.88rem; font-weight:500; color:var(--text-soft); }
+.web-trust i{ color:var(--primary); } .web-trust b{ color:var(--text); font-family:'Poppins',sans-serif; }
+.web-filters{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:48px; }
+.wchip{ padding:10px 22px; border-radius:999px; border:2px solid var(--ink); font-weight:700; font-size:.85rem; background:var(--surface); transition:transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; }
+.wchip:hover{ transform:translateY(-3px); }
+.wchip.on{ background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 10px 24px -8px var(--primary-glow); }
+.web-list{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:52px 44px; }
+.web-list .web-row:last-child:nth-child(odd){ grid-column:1/-1; justify-self:center; width:calc(50% - 22px); }
+@media(max-width:900px){ .web-list{ grid-template-columns:1fr; gap:42px; } .web-list .web-row:last-child:nth-child(odd){ width:100%; } }
+.web-row{ border-radius:32px; }
+.web-row.is-hidden{ display:none; }
+.web-row.pop{ animation:webPop .6s var(--ease) both; }
+@keyframes webPop{ from{ opacity:0; transform:translateY(22px) scale(.97); } to{ opacity:1; transform:none; } }
+.web-shot{ position:relative; padding:24px 24px 0; background:linear-gradient(160deg,#eaf1ff 0%,#dbe7ff 55%,#c5d8ff 100%); border-bottom:2.5px solid var(--ink); overflow:hidden; cursor:pointer;
+  --rx:0deg; --ry:0deg; }
+.web-shot .web-frame{ transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .35s ease-out; border:1.5px solid rgba(15,23,42,.2); border-bottom:0; border-radius:16px 16px 0 0; box-shadow:0 22px 44px -18px rgba(15,23,42,.4); background:#fff; }
+.web-frame img{ aspect-ratio:16/10; }
+.web-badge{ position:absolute; top:34px; right:34px; z-index:3; display:inline-flex; align-items:center; gap:8px; padding:5px 14px; border-radius:99px; background:#fff; border:2px solid var(--ink); font-weight:700; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+.live-dot{ width:9px; height:9px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:liveP 1.8s infinite; }
+@keyframes liveP{ 70%{ box-shadow:0 0 0 9px rgba(34,197,94,0); } 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0); } }
+.web-info{ position:relative; padding:28px 30px 32px; }
+.web-num{ position:absolute; right:24px; top:14px; font:800 4rem/1 'Poppins',sans-serif; color:transparent; -webkit-text-stroke:1.5px rgba(37,99,235,.26); pointer-events:none; }
+.web-type{ display:inline-block; }
+.web-info h3{ font-size:clamp(1.5rem,2.6vw,2rem); margin:12px 0 10px; text-transform:uppercase; }
+.web-info > p{ -webkit-line-clamp:4; }
+.web-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 24px; }
+.web-tags li{ padding:6px 14px; border-radius:99px; background:rgba(37,99,235,.08); color:var(--primary); font-size:.78rem; font-weight:600; }
+.web-actions{ margin-top:auto; }
+.web-row:hover .web-badge{ background:var(--primary); color:#fff; border-color:var(--primary); }
+@media(max-width:560px){ .web-shot{ padding:16px 16px 0; } .web-badge{ top:24px; right:24px; } .web-info{ padding:22px 20px 26px; } .web-num{ font-size:3rem; } }
+@media (prefers-reduced-motion:reduce){ .mt, .live-dot, .web-row.pop{ animation:none; } .web-shot .web-frame{ transition:none; } }
 </style>
 
 <!-- SEO META TAGS -->
@@ -1508,13 +1547,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============================================================
      WEBSITE PROJECTS
      ============================================================ -->
-<section class="section-pad" id="websites">
-  <div class="container">
+<div class="mq" aria-hidden="true"><div class="mt" id="mt"></div></div>
+
+<section class="section-pad web-showcase" id="websites">
+  <div class="blob" style="width:420px;height:420px;background:var(--primary);top:40px;right:-160px;opacity:.12"></div>
+  <div class="blob" style="width:340px;height:340px;background:#60A5FA;bottom:-60px;left:-140px;opacity:.14"></div>
+  <div class="container" style="position:relative;">
     <div class="sec-head" data-reveal="up">
       <div class="eyebrow"><span class="dot"></span> Website Projects</div>
       <h2>Websites We've <span class="grad-text">Worked On</span></h2>
       <p>Selected client websites and website projects, built by <a class="in-link" href="about.html">our team</a>. Want something similar? Explore our <a class="in-link" href="services.html">services</a> or <a class="in-link" href="contact.html">get in touch</a>.</p>
     </div>
+    <div class="web-trust" data-reveal="up">
+      <span><i class="fa-solid fa-layer-group"></i> <b id="webCount">4</b> featured websites</span>
+      <span><i class="fa-solid fa-mobile-screen"></i> Mobile-first design</span>
+      <span><i class="fa-solid fa-clock"></i> Reply within one business day</span>
+    </div>
+    <div class="web-filters" id="webFilters" role="group" aria-label="Filter websites" data-reveal="up"></div>
     <div class="web-list" id="webList"></div>
   </div>
 </section>
@@ -1627,6 +1676,14 @@ const websiteProjects = [
     points: ["Bilingual English / Arabic", "8 Service Divisions Showcase", "Corporate Branding", "SEO-Optimized Structure"],
     image: "assets/images/websites/krcc/1.jpg",
     url: "https://www.krcc-ksa.com/"
+  },
+  {
+    client: "Fashionable Queen",
+    type: "E-commerce Website",
+    description: "A clean women's fashion store with collections, new arrivals and best sellers, a WhatsApp chat button and a clear free-delivery message across Pakistan.",
+    points: ["Custom Storefront Design", "Collections & Product Filters", "WhatsApp Chat Button", "Mobile-Friendly Layout"],
+    image: "assets/images/websites/fashionable-queen/1.jpg",
+    url: ""   /* ADD THE LIVE LINK HERE, e.g. "https://www.example.com/" . The Visit Website button and click-through appear automatically. */
   }
   /* ADD MORE — copy this block (remember the comma after the previous one):
   ,{
@@ -1645,25 +1702,27 @@ const websiteProjects = [
   if (!list) return;
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function host(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return ''; } }
+  function catOf(p){ return p.cat || (/corporate/i.test(p.type) ? 'Corporate' : 'E-commerce'); }
   list.innerHTML = websiteProjects.map(function(p, i){
     const num = String(i + 1).padStart(2, '0');
     const urlLabel = p.url ? host(p.url) : p.client;
-    const points = (p.points || []).map(function(t){ return '<li><i class="fa-solid fa-circle-check"></i> ' + esc(t) + '</li>'; }).join('');
+    const tags = (p.points || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
     const visit = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" class="btn btn-primary web-visit" aria-label="Visit ' + esc(p.client) + ' website (opens in a new tab)">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>' : '';
+    const badge = p.url ? '<span class="web-badge"><i class="live-dot"></i> Live</span>' : '<span class="web-badge">Project</span>';
     return (
-      '<article class="web-row' + (i % 2 ? ' reverse' : '') + '" data-reveal="up">' +
-        '<div class="web-shot" data-index="' + i + '">' +
+      '<article class="web-row" data-cat="' + esc(catOf(p)) + '" data-reveal="up">' +
+        '<div class="web-shot" data-index="' + i + '">' + badge +
           '<div class="web-frame">' +
             '<div class="web-frame-bar"><span></span><span></span><span></span><div class="web-url">' + esc(urlLabel) + '</div></div>' +
             '<img src="' + esc(p.image) + '" alt="' + esc(p.client) + ' — ' + esc(p.type) + ' project" loading="lazy">' +
           '</div>' +
         '</div>' +
         '<div class="web-info">' +
-          '<div class="web-num">' + num + '</div>' +
+          '<div class="web-num" aria-hidden="true">' + num + '</div>' +
           '<span class="web-type">' + esc(p.type) + '</span>' +
           '<h3>' + esc(p.client) + '</h3>' +
           '<p>' + esc(p.description) + '</p>' +
-          (points ? '<ul class="web-points">' + points + '</ul>' : '') +
+          (tags ? '<ul class="web-tags">' + tags + '</ul>' : '') +
           '<div class="web-actions">' + visit + '<a href="contact.html" class="btn btn-outline">Start a Similar Project <i class="fa-solid fa-arrow-right"></i></a></div>' +
         '</div>' +
       '</article>'
@@ -2113,6 +2172,44 @@ const portfolioProjects = [
     if (e.key === 'ArrowLeft') show(currentIndex - 1);
     if (e.key === 'ArrowRight') show(currentIndex + 1);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var list = document.getElementById('webList'); if (!list) return;
+  var cards = [].slice.call(list.querySelectorAll('.web-row'));
+  var RM = matchMedia('(prefers-reduced-motion:reduce)').matches, HV = matchMedia('(hover:hover)').matches;
+  /* project counter */
+  var cnt = document.getElementById('webCount'); if (cnt) cnt.textContent = cards.length;
+  /* marquee words */
+  var mt = document.getElementById('mt');
+  if (mt){ var w = ['Websites','E-commerce','Shopify','Branding','Social Media','Google Ads','AI Chatbots'], h = '';
+    for (var r = 0; r < 4; r++) w.forEach(function(x){ h += '<span>' + x + '</span><span>✦</span>'; }); mt.innerHTML = h; }
+  /* filters built from the categories on the cards */
+  var fb = document.getElementById('webFilters'), cats = [];
+  cards.forEach(function(c){ if (cats.indexOf(c.dataset.cat) < 0) cats.push(c.dataset.cat); });
+  if (fb && cats.length > 1){
+    fb.innerHTML = ['All'].concat(cats).map(function(c, i){ return '<button type="button" class="wchip' + (i === 0 ? ' on' : '') + '" data-f="' + c + '">' + c + '</button>'; }).join('');
+    fb.addEventListener('click', function(e){
+      var b = e.target.closest('.wchip'); if (!b) return;
+      [].forEach.call(fb.querySelectorAll('.wchip'), function(x){ x.classList.remove('on'); }); b.classList.add('on');
+      var f = b.dataset.f, n = 0;
+      cards.forEach(function(c){
+        var show = f === 'All' || c.dataset.cat === f;
+        c.classList.toggle('is-hidden', !show); c.classList.remove('pop');
+        if (show){ c.classList.add('in-view'); c.style.opacity = '1'; c.style.transform = 'none'; void c.offsetWidth; c.style.animationDelay = (n++ * 0.08) + 's'; c.classList.add('pop'); }
+      });
+    });
+  } else if (fb){ fb.style.display = 'none'; }
+  /* 3D tilt on the browser preview */
+  if (HV && !RM){
+    cards.forEach(function(c){
+      var sh = c.querySelector('.web-shot'); if (!sh) return;
+      sh.addEventListener('mousemove', function(e){ var b = sh.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; sh.style.setProperty('--ry', (x * 7) + 'deg'); sh.style.setProperty('--rx', (-y * 5) + 'deg'); });
+      sh.addEventListener('mouseleave', function(){ sh.style.setProperty('--rx', '0deg'); sh.style.setProperty('--ry', '0deg'); });
+    });
+  }
 })();
 </script>
 </body>
